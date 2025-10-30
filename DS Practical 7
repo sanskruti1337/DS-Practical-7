@@ -1,0 +1,88 @@
+BFS (Breadth First Search)
+
+#include <iostream>
+#include <queue>
+using namespace std;
+
+int main() {
+    int n; 
+    cout << "Enter number of web pages: ";
+    cin >> n;
+
+    int adj[10][10]; 
+    cout << "Enter adjacency matrix (1 if link exists, else 0):\n";
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++)
+            cin >> adj[i][j];
+    }
+
+    int start;
+    cout << "Enter starting page (0 to " << n - 1 << "): ";
+    cin >> start;
+
+    bool visited[10] = {false};
+    queue<int> q;
+
+    visited[start] = true;
+    q.push(start);
+
+    cout << "\nBFS Web Page Indexing Order:\n";
+
+    while (!q.empty()) {
+        int page = q.front();
+        q.pop();
+
+        cout << "Indexed Page: " << page << endl;
+
+        for (int i = 0; i < n; i++) {
+            if (adj[page][i] == 1 && !visited[i]) {
+                visited[i] = true;
+                q.push(i);
+            }
+        }
+    }
+
+    return 0;
+}
+ Web Crawling using DFS (Depth First Search)
+
+CODE:
+#include <iostream>
+using namespace std;
+
+void DFS(int v, int n, int adj[10][10], bool visited[10]) {
+    visited[v] = true;
+    cout << "Indexed Page: " << v << endl;
+
+    for (int i = 0; i < n; i++) {
+        if (adj[v][i] == 1 && !visited[i]) {
+            DFS(i, n, adj, visited);
+        }
+    }
+}
+
+int main() {
+    int n;
+    cout << "Enter number of web pages: ";
+    cin >> n;
+
+    int adj[10][10];
+    cout << "Enter adjacency matrix (1 if link exists, else 0):\n";
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++)
+            cin >> adj[i][j];
+    }
+
+    int start;
+    cout << "Enter starting page (0 to " << n - 1 << "): ";
+    cin >> start;
+
+    bool visited[10] = {false};
+
+    cout << "\nDFS Web Page Indexing Order:\n";
+    DFS(start, n, adj, visited);
+
+    return 0;
+}
+
+
